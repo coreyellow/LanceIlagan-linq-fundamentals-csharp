@@ -12,11 +12,11 @@
     public Product FirstQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-
+      Product value = (from prod in products select prod)
+                .First(prod => prod.Color == "Red");
       // Test the exception handling
+      //Product value = (from prod in products select prod)
+      //          .First(prod => prod.Color == "Purple");
 
       return value;
     }
@@ -32,10 +32,7 @@
     public Product FirstMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-      
+      Product value = products.First(p => p.Color == "Red");
       return value;
     }
     #endregion
@@ -50,12 +47,11 @@
     public Product FirstOrDefaultQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-
+      Product value = (from prod in products select prod)
+                .FirstOrDefault(prod => prod.Color == "Red");
       // Test the exception handling
-
+      //Product value = (from prod in products select prod)
+      //          .FirstOrDefault(prod => prod.Color == "Purple");
       return value;
     }
     #endregion
@@ -70,10 +66,7 @@
     public Product FirstOrDefaultMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-
+      Product value = products.FirstOrDefault(p => p.Color == "Red");
       return value;
     }
     #endregion
@@ -88,12 +81,13 @@
     public Product FirstOrDefaultWithDefaultQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-     
+      Product value = (from prod in products select prod)
+                .FirstOrDefault(prod => prod.Color == "Red",
+                new Product { ProductID = -1, Name = "NOT FOUND" });
       // Test the exception handling
-      
+      //Product value = (from prod in products select prod)
+      //          .FirstOrDefault(prod => prod.Color == "Purple",
+      //          new Product { ProductID = -1, Name = "NOT FOUND" });
       return value;
     }
     #endregion
@@ -108,10 +102,8 @@
     public Product FirstOrDefaultWithDefaultMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-
+      Product value = products.FirstOrDefault(p => p.Color == "Red",
+                new Product { ProductID = -1, Name = "NOT FOUND" });
       return value;
     }
     #endregion
@@ -124,12 +116,11 @@
     public Product LastQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-      
+      Product value = (from prod in products select prod)
+                .Last(prod => prod.Color == "Red");
       // Test the exception handling
-      
+      //Product value = (from prod in products select prod)
+      //          .Last(prod => prod.Color == "Purple");
       return value;
     }
     #endregion
@@ -142,11 +133,7 @@
     public Product LastMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-      
-
+      Product value = products.Last(prod => prod.Color == "Red");
       return value;
     }
     #endregion
@@ -159,13 +146,13 @@
     public Product LastOrDefaultQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-     
-
+      Product value = (from prod in products select prod)
+                .LastOrDefault(prod => prod.Color == "Red",
+                new Product { ProductID = -1, Name = "NOT FOUND" });
       // Test the exception handling
-     
+      //Product value = (from prod in products select prod)
+      //          .LastOrDefault(prod => prod.Color == "purple",
+      //          new Product { ProductID = -1, Name = "NOT FOUND" });
       return value;
     }
     #endregion
@@ -178,11 +165,7 @@
     public Product LastOrDefaultMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-      
-
+      Product value = products.LastOrDefault(p => p.Color == "Red");
       return value;
     }
     #endregion
@@ -196,14 +179,15 @@
     public Product SingleQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-
+      Product value = (from prod in products select prod)
+                .Single(prod => prod.ProductID == 706);
       // Test the exception handling for finding multiple values
-
+      //Product value = (from prod in products select prod)
+      //          .Single(prod => prod.Color == "Red");
       // Test the exception handling for the list is null
-
+      //products = null;
+      //Product value = (from prod in products select prod)
+      //          .Single(prod => prod.Color == "Red");
       return value;
     }
     #endregion
@@ -217,10 +201,7 @@
     public Product SingleMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-
+      Product value = products.Single(prod => prod.ProductID == 706);
       return value;
     }
     #endregion
@@ -234,21 +215,24 @@
     public Product SingleOrDefaultQuery()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Query Syntax Here
-
-
+      Product value = (from prod in products select prod)
+                .SingleOrDefault(prod => prod.ProductID == 706);
       // Test the exception handling for finding multiple values
-
-
+      //Product value = (from prod in products select prod)
+      //          .SingleOrDefault(prod => prod.Color == "Red");
       // Test the exception handling for the list is empty
-
+      //products.Clear();
+      //Product value = (from prod in products select prod)
+      //          .SingleOrDefault(prod => prod.ProductID == 706);
       // Test the exception handling for the list is empty and a default value is supplied
-
+      //products.Clear();
+      //Product value = (from prod in products select prod)
+      //          .SingleOrDefault(prod => prod.ProductID == 706,
+      //          new Product { ProductID = -1, Name = "NOT FOUND" });
       // Test the exception handling for the list is null
-     
-
+      //products = null;
+      //Product value = (from prod in products select prod)
+      //          .SingleOrDefault(prod => prod.ProductID == 706);
       return value;
     }
     #endregion
@@ -262,11 +246,7 @@
     public Product SingleOrDefaultMethod()
     {
       List<Product> products = GetProducts();
-      Product value = null;
-
-      // Write Method Syntax Here
-      
-
+      Product value = products.SingleOrDefault(prod => prod.ProductID == 706);
       return value;
     }
     #endregion
