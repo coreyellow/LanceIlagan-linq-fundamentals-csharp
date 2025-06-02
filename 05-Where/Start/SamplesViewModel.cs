@@ -9,11 +9,9 @@
     public List<Product> WhereQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-
-
+      List<Product> list = (from prod in products
+                            where prod.Name.StartsWith("S")
+                            select prod).ToList();
       return list;
     }
     #endregion
@@ -25,11 +23,7 @@
     public List<Product> WhereMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-
-
+      List<Product> list = products.Where(prod => prod.Name.StartsWith("S")).ToList();
       return list;
     }
     #endregion
@@ -41,11 +35,9 @@
     public List<Product> WhereTwoFieldsQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-
-
+      List<Product> list = (from prod in products
+                            where prod.Name.StartsWith("L") && prod.StandardCost > 200
+                            select prod).ToList();
       return list;
     }
     #endregion
@@ -57,11 +49,7 @@
     public List<Product> WhereTwoFieldsMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-
-
+      List<Product> list = products.Where(prod => prod.Name.StartsWith("L") && prod.StandardCost > 200).ToList();
       return list;
     }
     #endregion
@@ -73,10 +61,8 @@
     public List<Product> WhereExtensionQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-
+      List<Product> list = (from prod in products
+                            select prod).ByColor("Red").ToList();
       return list;
     }
     #endregion
@@ -88,11 +74,7 @@
     public List<Product> WhereExtensionMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-
-
+      List<Product> list = products.ByColor("Red").ToList();
       return list;
     }
     #endregion
