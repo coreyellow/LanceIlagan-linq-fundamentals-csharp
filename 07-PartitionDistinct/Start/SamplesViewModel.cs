@@ -9,11 +9,7 @@
     public List<Product> TakeQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = (from prod in products orderby prod.Name select prod).Take(5).ToList();
       return list;
     }
     #endregion
@@ -25,11 +21,7 @@
     public List<Product> TakeMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-     
-
+      List<Product> list = products.OrderBy(p => p.Name).Take(5).ToList();
       return list;
     }
     #endregion
@@ -41,11 +33,7 @@
     public List<Product> TakeRangeQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-
-     
+      List<Product> list = (from prod in products orderby prod.Name select prod).Take(5..8).ToList();
       return list;
     }
     #endregion
@@ -57,11 +45,7 @@
     public List<Product> TakeRangeMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = products.OrderBy(p => p.Name).Take(5..8).ToList();
       return list;
     }
     #endregion
@@ -73,11 +57,7 @@
     public List<Product> TakeWhileQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = (from prod in products orderby prod.Name select prod).TakeWhile(p => p.Name.StartsWith("A")).ToList();
       return list;
     }
     #endregion
@@ -89,11 +69,7 @@
     public List<Product> TakeWhileMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-     
-
+      List<Product> list = products.OrderBy(p => p.Name).TakeWhile(p => p.Name.StartsWith("A")).ToList();
       return list;
     }
     #endregion
@@ -105,11 +81,7 @@
     public List<Product> SkipQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = (from prod in products orderby prod.Name select prod).Skip(30).ToList();
       return list;
     }
     #endregion
@@ -121,11 +93,7 @@
     public List<Product> SkipMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-      
-
+      List<Product> list = products.OrderBy(p => p.Name).Skip(30).ToList();
       return list;
     }
     #endregion
@@ -137,11 +105,7 @@
     public List<Product> SkipWhileQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = (from prod in products orderby prod.Name select prod).SkipWhile(p => p.Name.StartsWith("A")).ToList();
       return list;
     }
     #endregion
@@ -153,11 +117,7 @@
     public List<Product> SkipWhileMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-     
-
+      List<Product> list = products.OrderBy(p => p.Name).SkipWhile(p => p.Name.StartsWith("A")).ToList();
       return list;
     }
     #endregion
@@ -170,11 +130,7 @@
     public List<string> DistinctQuery()
     {
       List<Product> products = GetProducts();
-      List<string> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<string> list = (from prod in products select prod.Color).Distinct().OrderBy(c => c).ToList();
       return list;
     }
     #endregion
@@ -187,11 +143,7 @@
     public List<string> DistinctWhere()
     {
       List<Product> products = GetProducts();
-      List<string> list = new();
-
-      // Write Method Syntax Here
-      
-
+      List<string> list = products.Select(p => p.Color).Distinct().OrderBy(c => c).ToList();
       return list;
     }
     #endregion
@@ -200,11 +152,7 @@
     public List<Product> DistinctByQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-
-
+      List<Product> list = (from prod in products select prod).DistinctBy(p => p.Color).OrderBy(p => p.Color).ToList();
       return list;
     }
     #endregion
@@ -213,11 +161,7 @@
     public List<Product> DistinctByMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-
-
+      List<Product> list = products.DistinctBy(prod => prod.Color).OrderBy(p => p.Color).ToList();
       return list;
     }
     #endregion
@@ -229,11 +173,7 @@
     public List<Product[]> ChunkQuery()
     {
       List<Product> products = GetProducts();
-      List<Product[]> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product[]> list = (from prod in products select prod).Chunk(5).ToList();
       return list;
     }
     #endregion
@@ -245,11 +185,7 @@
     public List<Product[]> ChunkMethod()
     {
       List<Product> products = GetProducts();
-      List<Product[]> list = new();
-
-      // Write Method Syntax Here
-      
-
+      List<Product[]> list = products.Chunk(5).ToList();
       return list;
     }
     #endregion
