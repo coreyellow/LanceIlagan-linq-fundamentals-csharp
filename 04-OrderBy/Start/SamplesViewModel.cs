@@ -9,11 +9,9 @@
     public List<Product> OrderByQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-      
-
+      List<Product> list = (from prod in products 
+                            orderby prod.Name
+                            select prod).ToList();
       return list;
     }
     #endregion
@@ -25,11 +23,7 @@
     public List<Product> OrderByMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-     
-
+      List<Product> list = products.OrderBy(prod => prod.Name).ToList();
       return list;
     }
     #endregion
@@ -41,11 +35,9 @@
     public List<Product> OrderByDescendingQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-    
-
+      List<Product> list = (from prod in products
+                            orderby prod.Name descending
+                            select prod).ToList();
       return list;
     }
     #endregion
@@ -57,11 +49,7 @@
     public List<Product> OrderByDescendingMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-      
-
+      List<Product> list = products.OrderByDescending(prod => prod.Name).ToList();
       return list;
     }
     #endregion
@@ -73,11 +61,9 @@
     public List<Product> OrderByTwoFieldsQuery()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Query Syntax Here
-     
-
+      List<Product> list = (from prod in products
+                            orderby prod.Color descending, prod.Name
+                            select prod).ToList();
       return list;
     }
     #endregion
@@ -89,11 +75,8 @@
     public List<Product> OrderByTwoFieldsMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-     
-
+      List<Product> list = products.OrderByDescending(prod => prod.Color)
+                                   .ThenBy(prod => prod.Name).ToList();
       return list;
     }
     #endregion
@@ -105,11 +88,8 @@
     public List<Product> OrderByTwoFieldsDescMethod()
     {
       List<Product> products = GetProducts();
-      List<Product> list = new();
-
-      // Write Method Syntax Here
-      
-
+      List<Product> list = products.OrderByDescending(prod => prod.Color)
+                                   .ThenByDescending(prod => prod.Name).ToList();
       return list;
     }
     #endregion
