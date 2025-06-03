@@ -16,7 +16,8 @@
       List<int> list2 = new() { 1, 2, 3, 4, 5 };
 
       // Write Query Syntax Here
-      
+      value = (from num in list1 select num)
+                .SequenceEqual(list2);
 
       return value;
     }
@@ -36,7 +37,7 @@
       List<int> list2 = new() { 1, 2, 3, 4, 5 };
 
       // Write Method Syntax Here
-     
+      value = list1.SequenceEqual(list2);
 
       return value;
     }
@@ -66,7 +67,8 @@
       // list2 = list1;
 
       // Write Query Syntax Here
-      
+      value = (from prod in list1 select prod)
+                .SequenceEqual(list2);
 
       return value;
     }
@@ -96,7 +98,7 @@
       // list2 = list1;
 
       // Write Method Syntax Here
-      
+      value = list1.SequenceEqual(list2);
 
       return value;
     }
@@ -119,7 +121,8 @@
       //list1.RemoveAt(0);
 
       // Write Query Syntax Here
-      
+      value = (from prod in list1 select prod)
+                .SequenceEqual(list2, pc);
 
       return value;
     }
@@ -142,7 +145,7 @@
       //list1.RemoveAt(0);
 
       // Write Method Syntax Here
-      
+      value = list1.SequenceEqual(list2, pc);
 
       return value;
     }
@@ -161,7 +164,8 @@
       List<int> list2 = new() { 3, 4, 5 };
 
       // Write Query Syntax Here
-      
+      list = (from num in list1 select num)
+                .Except(list2).ToList();  
 
       return list;
     }
@@ -180,7 +184,7 @@
       List<int> list2 = new() { 3, 4, 5 };
 
       // Write Method Syntax Here
-      
+      list = list1.Except(list2).ToList();
 
       return list;
     }
@@ -197,7 +201,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod.ProductID)
+                .Except(from sale in sales select sale.ProductID).ToList();
 
       return list;
     }
@@ -214,7 +219,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Method Syntax Here
-
+      list = products.Select(prod => prod.ProductID)
+                .Except(sales.Select(sale => sale.ProductID)).ToList();
 
       return list;
     }
@@ -238,7 +244,8 @@
       list2.RemoveAll(prod => prod.Color == "Black");
 
       // Write Query Syntax Here
-      
+      list = (from prod in list1 select prod)
+                .Except(list2, pc).ToList(); 
 
       return list;
     }
@@ -262,7 +269,7 @@
       list2.RemoveAll(prod => prod.Color == "Black");
 
       // Write Method Syntax Here
-      
+      list = list1.Except(list2, pc).ToList();
 
       return list;
     }
@@ -283,7 +290,8 @@
       List<string> colors = new() { "Red", "Black" };
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod)
+                .ExceptBy(colors, p => p.Color).ToList();
 
       return list;
     }
@@ -304,7 +312,7 @@
       List<string> colors = new() { "Red", "Black" };
 
       // Write Method Syntax Here
-      
+      list = products.ExceptBy(colors, p => p.Color).ToList();
 
       return list;
     }
@@ -322,7 +330,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod)
+                .ExceptBy<Product, int>(from sale in sales select sale.ProductID, prod => prod.ProductID).ToList();
 
       return list;
     }
@@ -340,7 +349,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Method Syntax Here
-
+      list = products.ExceptBy<Product, int>(
+          sales.Select(s => s.ProductID), prod => prod.ProductID).ToList();
 
       return list;
     }
@@ -359,7 +369,8 @@
       List<int> list2 = new() { 3, 4, 5 };
 
       // Write Query Syntax Here
-      
+      list = (from num in list1 select num)
+                .Intersect(list2).ToList();
 
       return list;
     }
@@ -378,7 +389,7 @@
       List<int> list2 = new() { 3, 4, 5 };
 
       // Write Method Syntax Here
-      
+      list = list1.Intersect(list2).ToList();
 
       return list;
     }
@@ -395,7 +406,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod.ProductID)
+                .Intersect(from sale in sales select sale.ProductID).ToList();
 
       return list;
     }
@@ -412,7 +424,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Method Syntax Here
-
+      list = products.Select(prod => prod.ProductID)
+                .Intersect(sales.Select(sale => sale.ProductID)).ToList();
 
       return list;
     }
@@ -437,7 +450,8 @@
       list2.RemoveAll(prod => prod.Color == "Red");
 
       // Write Query Syntax Here
-     
+      list = (from prod in list1 select prod)
+                .Intersect(list2, pc).ToList();
 
       return list;
     }
@@ -462,7 +476,7 @@
       list2.RemoveAll(prod => prod.Color == "Red");
 
       // Write Method Syntax Here
-      
+      list = list1.Intersect(list2, pc).ToList();
 
       return list;
     }
@@ -481,7 +495,8 @@
       List<string> colors = new() { "Red", "Black" };
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod)
+                .IntersectBy(colors, p => p.Color).ToList();
 
       return list;
     }
@@ -500,7 +515,7 @@
       List<string> colors = new() { "Red", "Black" };
 
       // Write Method Syntax Here
-      
+      list = products.IntersectBy(colors, p => p.Color).ToList();
 
       return list;
     }
@@ -518,7 +533,8 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Query Syntax Here
-      
+      list = (from prod in products select prod)
+                .IntersectBy<Product, int>(from sale in sales select sale.ProductID, prod => prod.ProductID).ToList();
 
       return list;
     }
@@ -536,7 +552,7 @@
       List<SalesOrder> sales = SalesOrderRepository.GetAll();
 
       // Write Method Syntax Here
-
+      list = products.IntersectBy<Product, int>(sales.Select(s => s.ProductID), prod => prod.ProductID).ToList();
 
       return list;
     }
